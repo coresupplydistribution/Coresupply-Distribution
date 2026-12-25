@@ -141,7 +141,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--gold);outline-of
 .who p{max-width:22ch}
 .lists{display:flex;gap:2.2rem}
 .lists li{white-space:nowrap}.lists .mail{white-space:normal}
-@media (max-width:1150px){.lists{display:grid;grid-template-columns:repeat(3,auto);gap:1.8rem 2rem}}
+
 .foot summary{cursor:pointer;width:max-content}
 .foot summary:hover{text-decoration:underline;text-underline-offset:.25em}
 .foot details a{display:inline-block;margin-top:.3rem;font-weight:600}
@@ -168,7 +168,7 @@ h1,h2{font-size:1.5rem}
 .foot .wrap{width:min(100% - 2.5rem,1400px)}
 .cols{flex-direction:column}.who{max-width:none}
 .who p{max-width:none}
-.lists{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 1.4rem}.lists .wide{grid-column:1/-1}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 1.4rem}.lists .wide{grid-column:1/-1;order:3}
 .nav a{padding:.65rem 0}
 html:not(.js) .menu{display:none}
 .lead,.goods,.tiles,.three,.contact,.item,form,fieldset{grid-template-columns:1fr}
@@ -178,4 +178,5 @@ html:not(.js) .menu{display:none}
 .sec{padding-block:3rem}
 .contact{gap:2.5rem}.item{gap:1.8rem}
 }
+@media (max-width:365px){.logo{width:46px;height:30px}.top .wrap{gap:.6rem}}
 @media (max-width:420px){.tile:not(.big){grid-template-columns:1fr}.tile:not(.big) img{min-height:0;aspect-ratio:16/10}}
