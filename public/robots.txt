@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+
+Sitemap: https://coresupply-distribution.pages.dev/sitemap.xml
