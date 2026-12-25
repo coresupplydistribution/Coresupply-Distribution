@@ -1,11 +1,12 @@
 // One page per product, built from its row in the database
 import { getProduct, picture, esc } from "../../lib/products.js";
 
-export async function onRequestGet({ request, env, params }) {
+export async function onRequestGet(context) {
+  const { request, env, params } = context;
   const origin = new URL(request.url).origin;
   let product;
   try {
-    product = await getProduct(env.DB, params.slug);
+    product = await getProduct(context, params.slug);
   } catch (err) {
     console.error(err);
     return new Response("Product details could not be loaded. Please try again in a moment.", { status: 500 });

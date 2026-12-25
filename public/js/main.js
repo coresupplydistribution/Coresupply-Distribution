@@ -8,6 +8,16 @@
     menu.textContent = open ? "Close" : "Menu";
   });
 
+  // Keeps a copy of the site in the browser, so pages open at once (see sw.js)
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js");
+    navigator.serviceWorker.addEventListener("message", function (e) {
+      // A newer version was fetched. Show it, unless the visitor is filling in the form.
+      var typed = Array.from(document.querySelectorAll("input,textarea")).some(function (x) { return x.value; });
+      if (e.data === "updated" && !typed && scrollY < 200) location.reload();
+    });
+  }
+
   var root = document.documentElement, toggle = document.querySelector(".theme");
   function label() {
     toggle.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
