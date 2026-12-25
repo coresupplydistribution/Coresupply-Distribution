@@ -20,7 +20,7 @@
       : key === "whatsapp" ? "https://wa.me/" + value.replace(/\D/g, "") : "";
     var el = href ? document.createElement("a") : document.createElement("span");
     if (href) el.href = href;
-    el.textContent = key === "whatsapp" ? "+" + value.replace(/\D/g, "") : value;
+    el.textContent = key === "whatsapp" ? "Chat on WhatsApp" : value;
     slot.appendChild(el);
     row.hidden = false;
     shown++;
