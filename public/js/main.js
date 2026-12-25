@@ -13,7 +13,7 @@
     navigator.serviceWorker.register("/sw.js");
     navigator.serviceWorker.addEventListener("message", function (e) {
       // A newer version was fetched. Show it, unless the visitor is filling in the form.
-      var typed = Array.from(document.querySelectorAll("input,textarea")).some(function (x) { return x.value; });
+      var typed = Array.from(document.querySelectorAll("input,textarea")).some(function (x) { return x.type === "radio" ? x.checked : x.value !== x.defaultValue; });
       if (e.data === "updated" && !typed && scrollY < 200) location.reload();
     });
   }
@@ -50,8 +50,12 @@
   var button = form.querySelector("button");
   var params = new URLSearchParams(location.search);
 
+  var wording = button.textContent;
+  var wanted = form.querySelector('[data-slug="' + (params.get("product") || "").replace(/[^\w-]/g, "") + '"]');
+  if (wanted) wanted.selected = true;
+
   function say(text) { status.textContent = text; status.hidden = false; }
-  if (params.has("sent")) say("Your enquiry has been sent. We will contact you on the number you gave.");
+  if (params.has("sent")) say(form.dataset.sent);
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -65,14 +69,14 @@
       return res.json().then(function (data) {
         if (!res.ok) throw new Error(data.error);
         form.reset();
-        say("Your enquiry has been sent. We will contact you on the number you gave.");
+        say((data.number ? "Order " + data.number + ". " : "") + form.dataset.sent);
       });
     }).catch(function (err) {
       var known = err instanceof Error && !(err instanceof TypeError) && !(err instanceof SyntaxError) && err.message;
-      say(known || "Your enquiry was not sent. Check your internet connection and try again, or call +92 315 4868534.");
+      say(known || "This was not sent. Check your internet connection and try again, or call +92 315 4868534.");
     }).then(function () {
       button.disabled = false;
-      button.textContent = "Send enquiry";
+      button.textContent = wording;
     });
   });
 })();

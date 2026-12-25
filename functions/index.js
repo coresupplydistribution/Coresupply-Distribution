@@ -1,3 +1,3 @@
-import { pageWithProducts } from "../lib/products.js";
+import { pageFromDatabase } from "../lib/products.js";
 
-export const onRequestGet = (context) => pageWithProducts(context, 6);
+export const onRequestGet = (context) => pageFromDatabase(context, { limit: 6, reviews: true });

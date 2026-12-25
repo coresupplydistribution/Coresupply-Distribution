@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Place an order | CoreSupply Distribution</title>
+<meta name="description" content="Order products from CoreSupply Distribution. We call to confirm price and delivery.">
+<meta property="og:title" content="Place an order | CoreSupply Distribution">
+<meta property="og:description" content="Order products from CoreSupply Distribution. We call to confirm price and delivery.">
+<meta name="theme-color" content="#F2B53A">
+<meta property="og:image" content="https://coresupply-distribution.pages.dev/img/share.jpg">
+<link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><i class="logo" aria-hidden="true"></i><span>CORESUPPLY<span>DISTRIBUTION</span></span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/products">Products</a><a href="/about">About us</a><a href="/contact">Contact</a></nav>
+<div class="tools">
+<button class="theme" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg></button>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></header>
+<main id="main">
+<section class="sec"><div class="wrap narrow">
+<h1 class="title">Place an <b>order</b></h1>
+<p class="lead-in">Send your order here. We will call you to confirm the price and delivery before anything is final. You do not pay now.</p>
+<form action="/api/order" method="post" data-sent="Your order has been received. We will call you to confirm the price and delivery.">
+<fieldset><legend>Your order</legend>
+<div class="full"><label for="product">Product</label><select id="product" name="product" required data-product-options><option data-slug="taped-diapers">Pampers taped diapers</option><option data-slug="pants">Pampers pants</option><option data-slug="other-products">Other products</option></select></div>
+<div><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" max="99999" step="1" required></div>
+<div><label for="unit">Packs or cartons</label><select id="unit" name="unit"><option>Cartons</option><option>Packs</option></select></div>
+<div class="full"><label for="notes">Size or other details (optional)</label><textarea id="notes" name="notes" rows="3" maxlength="600"></textarea></div>
+</fieldset>
+<fieldset><legend>Where to deliver</legend>
+<div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
+<div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="25" required></div>
+<div><label for="shop">Shop or company (optional)</label><input id="shop" name="shop" autocomplete="organization" maxlength="100"></div>
+<div><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" maxlength="60" required></div>
+<div class="full"><label for="address">Full address</label><textarea id="address" name="address" rows="2" autocomplete="street-address" maxlength="250" required></textarea></div>
+</fieldset>
+<div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="full hint">We use these details only for your order. See our <a href="/privacy">privacy policy</a>.</p>
+<div class="full"><button class="btn" type="submit">Place order</button></div>
+<p class="full note" data-status role="status" hidden></p>
+</form>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div class="who"><a class="brand" href="/"><i class="logo" aria-hidden="true"></i><span>CORESUPPLY<span>DISTRIBUTION</span></span></a><p>Connecting Businesses. Delivering Reliable Supply.</p></div>
+<div class="lists">
+<div><h2>Products</h2><ul><li><a href="/products/taped-diapers">Taped diapers</a></li><li><a href="/products/pants">Pants</a></li><li><a href="/products/other-products">Other products</a></li></ul></div>
+<div><h2>Orders</h2><ul><li><a href="/order">Place an order</a></li></ul></div>
+<div><h2>Company</h2><ul><li>Quetta, Pakistan</li><li>Distribution and supply</li><li><a href="/#reviews">Client reviews</a></li></ul></div>
+<div class="wide"><h2>Contact</h2><ul><li><details><summary>Phone</summary><a href="tel:+923154868534">+92 315 4868534</a></details></li><li class="mail"><a href="mailto:coresupplydistribution360@gmail.com">coresupplydistribution360<wbr>@gmail.com</a></li></ul></div>
+<div><h2>Policies</h2><ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of use</a></li></ul></div>
+</div>
+</div>
+<small>© 2026 CoreSupply Distribution. Brand names belong to their owners.</small>
+</div></footer>
+</body>
+</html>

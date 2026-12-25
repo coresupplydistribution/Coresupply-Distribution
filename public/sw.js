@@ -1,7 +1,7 @@
 // Opens pages from a copy saved in the browser, then checks the server in the background.
 // This keeps clicks fast and the site readable when the connection drops.
 const CACHE = "site-1";
-const PAGES = ["/", "/products", "/about", "/contact", "/privacy", "/terms"];
+const PAGES = ["/", "/products", "/about", "/contact", "/privacy", "/terms", "/order", "/review"];
 const SHARED = ["/css/style.css", "/js/main.js", "/js/theme.js"];
 const FILES = ["/fonts/marcellus-400.woff2", "/fonts/figtree-400.woff2", "/fonts/figtree-600.woff2",
   "/img/logo-light.webp", "/img/logo-dark.webp", "/img/logo-ink.webp"];

@@ -23,7 +23,8 @@ export async function onRequestGet(context) {
   const main = `<section class="sec"><div class="wrap">
 <a class="back" href="/products">All products</a>
 <div class="item">${picture(product, 900, 675)}
-<div><h1>${esc(product.name)}</h1><p>${esc(product.description)}</p>${rows ? `<dl>${rows}</dl>` : ""}</div></div>
+<div><h1>${esc(product.name)}</h1><p>${esc(product.description)}</p>${rows ? `<dl>${rows}</dl>` : ""}
+<a class="btn" href="/order?product=${encodeURIComponent(product.slug)}">Order now</a></div></div>
 </div></section>`;
 
   const title = `${product.name} | CoreSupply Distribution`;
