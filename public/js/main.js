@@ -39,8 +39,6 @@
   var status = document.querySelector("[data-status]");
   var button = form.querySelector("button");
   var params = new URLSearchParams(location.search);
-  var product = params.get("product");
-  if (product) form.elements.message.value = "I would like the price and availability for: " + product.slice(0, 80);
 
   function say(text) { status.textContent = text; status.hidden = false; }
   if (params.has("sent")) say("Your enquiry has been sent. We will contact you on the number you gave.");
