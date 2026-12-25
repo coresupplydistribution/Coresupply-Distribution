@@ -1,0 +1,8 @@
+name = "coresupply-distribution"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "coresupply-distributioncoresupply-enquiries"
+database_id = "f41afe60-0ab5-4641-b87b-55f6d5b70b96"

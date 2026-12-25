@@ -1,12 +1,10 @@
 # CoreSupply Distribution website
 
-Plain HTML, CSS and JavaScript. There is no build step.
+Plain HTML, CSS and JavaScript on Cloudflare Pages. There is no build step.
 
-- `index.html`, `products.html`, `about.html`, `contact.html`: the pages
-- `js/config.js`: phone, WhatsApp, email and address
-- `css/style.css`: design; colours are at the top
-- `img/`: drawings, to be replaced with licensed photos
-
-Cloudflare Pages settings: production branch `main`, no build command, output directory `/`.
+- `public/`: the pages, with `css/style.css` (colours at the top) and `js/main.js` (menu and form)
+- `functions/api/enquiry.js`: backend that saves enquiries in the D1 database `coresupply-distributioncoresupply-enquiries`
+- `wrangler.toml`: connects the site to that database
+- Photos load from Unsplash under the Unsplash License (free for commercial use)
 
 This repository is public. Never put passwords or secret keys in it.
