@@ -8,6 +8,32 @@
     menu.textContent = open ? "Close" : "Menu";
   });
 
+  var root = document.documentElement, toggle = document.querySelector(".theme");
+  function label() {
+    toggle.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
+  label();
+  toggle.addEventListener("click", function () {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    label();
+  });
+
+  // Cards tilt a little towards the mouse
+  if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) {
+    document.querySelectorAll(".good,.tile").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var b = card.getBoundingClientRect();
+        card.style.setProperty("--ry", ((e.clientX - b.left) / b.width - .5) * 9 + "deg");
+        card.style.setProperty("--rx", (.5 - (e.clientY - b.top) / b.height) * 9 + "deg");
+      });
+      card.addEventListener("pointerleave", function () {
+        card.style.removeProperty("--ry");
+        card.style.removeProperty("--rx");
+      });
+    });
+  }
+
   var form = document.querySelector("form");
   if (!form) return;
   var status = document.querySelector("[data-status]");
